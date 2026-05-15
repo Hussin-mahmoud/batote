@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى أميرتي بطوطة 💖</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Tajawal:wght@500;800&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tajawal', 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* شاشة تسجيل الدخول */
+        #login-screen {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(224, 49, 102, 0.2);
+            text-align: center;
+            backdrop-filter: blur(10px);
+            z-index: 10;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        #login-screen h2 {
+            color: #d90429;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        #password-input {
+            width: 80%;
+            padding: 12px 20px;
+            border: 2px solid #ff85a1;
+            border-radius: 25px;
+            outline: none;
+            text-align: center;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: #4a0010;
+        }
+
+        #login-btn {
+            background: linear-gradient(90deg, #ff4d6d, #c9184a);
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        #login-btn:hover {
+            transform: scale(1.05);
+        }
+
+        #error-msg {
+            color: #d90429;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        /* المحتوى الرئيسي */
+        #main-content {
+            display: none;
+            text-align: center;
+            z-index: 5;
+            max-width: 650px;
+            width: 90%;
+            padding: 20px;
+        }
+
+        /* شاشة الصورة النهائية */
+        #surprise-screen {
+            display: none;
+            text-align: center;
+            z-index: 15;
+            animation: fadeIn 0.8s ease-in-out;
+            max-width: 500px;
+            width: 95%;
+        }
+
+        .love-card, .surprise-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(224, 49, 102, 0.15);
+            border: 2px solid #ffb3c1;
+        }
+
+        h1 {
+            color: #c9184a;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .message-box {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            color: #4a0010;
+            min-height: 150px;
+            margin-bottom: 20px;
+        }
+
+        /* تظبيط الصورة */
+        .batot-img {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            border: 5px solid #ff4d6d;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .surprise-text {
+            font-size: 1.8rem;
+            color: #d90429;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        /* القلوب */
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            animation: floatUp 4s linear infinite;
+            opacity: 0;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg) scale(0.5); opacity: 0; }
+            15% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) rotate(360deg) scale(1.2); opacity: 0; }
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <h2>ادخلي تاريخنا المميز يا بطوطتي بقا 😉❤️</h2>
+        <input type="text" id="password-input" placeholder="يوم/شهر/سنة">
+        <br>
+        <button id="login-btn" onclick="checkPassword()">افتحي قلبك هنا</button>
+        <p id="error-msg">لأ.. ركزي وافتكري التاريخ صح يا بطوط! 🫣</p>
+    </div>
+
+    <div id="main-content">
+        <div class="love-card">
+            <h1>إلى أجمل "بطوط" في الكون 🦆❤️</h1>
+            <div class="message-box" id="love-text"></div>
+            <div style="font-size: 3rem;">❤️</div>
+        </div>
+    </div>
+
+    <div id="surprise-screen">
+        <div class="surprise-card">
+            <img src="batot.png" alt="بطوطي" class="batot-img" onerror="this.src='https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJmZzRreXJpZzRreXJpZzRreXJpZzRreXJpZzRreXJpZzRreSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/iS9mXCHHgsI8g/giphy.gif'">
+            <p class="surprise-text">وحشتيني يا بطوطي! 🦆❤️😉</p>
+        </div>
+    </div>
+
+    <script>
+        const loveLetter = `كل ثانية بتعدي وأنتي معايا بحس إن الدنيا دي اتخلقت علشاني أنا وبس.. \n` +
+                           `من يوم 1/12/2025 والدنيا بقا ليها طعم تاني، كأنك جيتي نورتي روحي وعمري كله. \n` +
+                           `أنا عايزك تعرفي إني أبوكي، وأخوكي، وسندك، وكل مالي في الدنيا دي.. \n` +
+                           `يا بطوطي، أنتي مش بس حبيبتي، أنتي ضحكتي، وأماني، والمكان الدافي اللي بهرب ليه من كل العالم. \n` +
+                           `بحبك وهفضل أحبك لآخر نفس في عمري يا كل دنيتي! 💍🌸`;
+
+        function checkPassword() {
+            const input = document.getElementById('password-input').value.trim();
+            const correctPassword = "1/12/2025"; // تم التحديث هنا
+            
+            if (input === correctPassword) {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+                typeMessage();
+                setInterval(createHeart, 300);
+            } else {
+                document.getElementById('error-msg').style.display = 'block';
+            }
+        }
+
+        let index = 0;
+        function typeMessage() {
+            const textBox = document.getElementById('love-text');
+            if (index < loveLetter.length) {
+                let char = loveLetter.charAt(index);
+                textBox.innerHTML += (char === '\n') ? '<br>' : char;
+                index++;
+                setTimeout(typeMessage, 60); 
+            } else {
+                setTimeout(() => {
+                    document.getElementById('main-content').style.display = 'none';
+                    document.getElementById('surprise-screen').style.display = 'block';
+                }, 3000);
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            const heartIcons = ['❤️', '💖', '💝', '💕', '💗'];
+            heart.innerText = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            const duration = Math.random() * 2 + 3;
+            heart.style.animationDuration = duration + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, duration * 1000);
+        }
+    </script>
+</body>
+</html>
